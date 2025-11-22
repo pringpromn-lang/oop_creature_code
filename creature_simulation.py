@@ -69,6 +69,24 @@ class SwimmingCreature(Creature):
             target.hp = 0
         print(f"{target.name} HP is now {target.hp}")
 
+class FireCreature(Creature):
+    def __init__(self, name, hp, attack_power, fire_level=0):
+        super().__init__(name, hp, attack_power)
+        self.fire_level = fire_level  
+
+    def emit_fire(self, new_fire_level):
+        print(f"{self.name}'s fire level changes from {self.fire_level} to {new_fire_level}.")
+        self.fire_level = new_fire_level
+
+    def attack(self, target):
+        print(f"{self.name} unleashes a fiery attack on {target.name}!")
+        fire_bonus = int(self.fire_level / 10)
+        total_damage = self.attack_power + fire_bonus
+        print(f"Damage = base {self.attack_power} + fire bonus {fire_bonus}")
+        target.hp -= total_damage
+        print(f"{target.name} takes {total_damage} damage.")
+
+
 
 if __name__ == "__main__":
     print("=== Creature Class Tests ===\n")
@@ -155,6 +173,16 @@ if __name__ == "__main__":
     hawk.attack(dummy)
     print(f"Dummy HP should be 32 → Actual: {dummy.hp}")
     dummy.attack(hawk)
+    print()
+    print("=== Tests Completed ===")
+    print()
+
+    print("=== FireCreature Tests ===\n")
+    knight = Creature("Knight", 80, 10)
+    dragon = FireCreature("Dragon", 120, 20, fire_level=50)
+    dragon.emit_fire(80)
+    dragon.attack(knight)
+    print(f"{knight.name} HP after fire: {knight.hp}")
     print()
     print("=== Tests Completed ===")
     print()
